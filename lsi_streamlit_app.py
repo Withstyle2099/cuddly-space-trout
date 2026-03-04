@@ -47,8 +47,14 @@ np.random.seed(42)
 
 @st.cache_data
 def load_data():
-df = pd.read_csv("AI_LSI_Demo_Historical_Data.csv")
-    return df  
+    """Read the historical dataset from a local CSV file.
+
+    The file should live in the same directory as the app when deployed
+    so that Streamlit Cloud or a container can access it directly.
+    """
+    df = pd.read_csv("AI_LSI_Demo_Historical_Data.csv")
+    return df
+
 
 # Train models
 @st.cache_resource
@@ -78,9 +84,10 @@ st.markdown('**Langelier Saturation Index Prediction Dashboard**')
 st.markdown('---')
 
 # Load data
+# Using the cached helper ensures the file is only read once per session
+# (Streamlit re‑runs the script frequently when inputs change).
 df = load_data()
-df = pd.read_csv("AI_LSI_Demo_Historical_Data.csv")
-    return df  
+
 # Sidebar
 st.sidebar.title("Navigation")
 page = st.sidebar.radio("Select Page:", 

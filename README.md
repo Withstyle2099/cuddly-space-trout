@@ -44,6 +44,43 @@ This is an interactive web-based interface for the LSI (Langelier Saturation Ind
 - Python 3.7 or higher
 - Pip package manager
 
+### Deployment
+This repository is already configured so that it can be made available publicly with a
+single push to GitHub. There are three easy options:
+
+1. **Streamlit Community Cloud (recommended)**
+   - Create a new repository on GitHub and push all files including
+     `AI_LSI_Demo_Historical_Data.csv`, `lsi_streamlit_app.py`, `requirements.txt`,
+     and the `.streamlit` folder.
+   - Visit https://share.streamlit.io, sign in with your GitHub account, and
+     select the repository.
+   - Specify `lsi_streamlit_app.py` as the main entry point when prompted.
+   - Streamlit will install dependencies from `requirements.txt` and serve the
+     app at a public URL (e.g. `https://share.streamlit.io/yourname/repo/main`).
+
+2. **Docker / any container host**
+   - A `Dockerfile` is included at the repo root. Build the image and run it:
+     ```bash
+     docker build -t lsi-app .
+     docker run -p 8501:8501 lsi-app
+     ```
+   - Push the image to your container registry of choice (GitHub Container
+     Registry, Docker Hub, AWS ECR, etc.) and point a platform such as Cloud Run,
+     ACI, or ECS at it. The container listens on port 8501 by default.
+
+3. **Heroku or similar PaaS**
+   - The included `Procfile` tells Heroku how to start the server using the
+     `streamlit` CLI. Set the buildpack to `heroku/python` and deploy the repo.
+   - Ensure the CSV dataset is checked in or stored at a remote URL the app can
+     access.
+
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) has been added to
+build and publish a Docker image to GitHub Container Registry whenever a
+commit is pushed to the `main` branch. You can adapt this workflow to trigger
+further deployment steps if desired.
+
+
+
 ### Installation Steps
 
 1. **Install Required Packages** (already done):
